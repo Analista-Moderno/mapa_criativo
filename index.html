@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Criativos — Seus Anúncios</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --surface-alt: #F3F1EC;
+    --ink: #1A1A18;
+    --ink-soft: #5C5B56;
+    --ink-muted: #9B9A95;
+    --accent: #E85D26;
+    --accent-glow: #FF7A45;
+    --accent-bg: #FFF3ED;
+    --green: #2A9D6E;
+    --green-bg: #EDFCF4;
+    --blue: #3B6BDE;
+    --blue-bg: #EEF3FF;
+    --red: #D94052;
+    --red-bg: #FFF0F1;
+    --yellow: #D4A017;
+    --yellow-bg: #FFFBE6;
+    --border: #E8E6E1;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06);
+    --shadow-md: 0 4px 20px rgba(0,0,0,.06), 0 2px 6px rgba(0,0,0,.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(170deg, #1A1A18 0%, #2C2B27 60%, #3D3A33 100%);
+    color: #fff;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(232,93,38,.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232,93,38,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--accent-glow);
+    margin-bottom: 28px;
+    backdrop-filter: blur(8px);
+    animation: fadeDown .8s ease both;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    animation: fadeDown .8s .1s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent-glow);
+  }
+  .hero p {
+    max-width: 580px;
+    margin: 0 auto 32px;
+    font-size: 17px;
+    color: rgba(255,255,255,.65);
+    line-height: 1.75;
+    animation: fadeDown .8s .2s ease both;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    animation: fadeDown .8s .3s ease both;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    transition: box-shadow .3s;
+  }
+  .progress-wrap.scrolled {
+    box-shadow: var(--shadow-sm);
+  }
+  .progress-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .progress-inner::-webkit-scrollbar { display: none; }
+  .prog-step {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all .25s;
+    white-space: nowrap;
+    border: 1.5px solid transparent;
+  }
+  .prog-step:hover { color: var(--ink-soft); background: var(--surface-alt); }
+  .prog-step.active { color: var(--accent); background: var(--accent-bg); border-color: rgba(232,93,38,.2); }
+  .prog-step.done { color: var(--green); }
+  .prog-num {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    transition: all .25s;
+  }
+  .prog-step.active .prog-num { background: var(--accent); color: #fff; }
+  .prog-step.done .prog-num { background: var(--green); color: #fff; }
+
+  /* ── MAIN ── */
+  .main { max-width: 800px; margin: 0 auto; padding: 40px 24px 120px; }
+
+  /* ── STEP SECTION ── */
+  .step-section {
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all .6s cubic-bezier(.22,1,.36,1);
+  }
+  .step-section.visible { opacity: 1; transform: translateY(0); }
+
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .step-number {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(232,93,38,.25);
+  }
+  .step-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.3;
+    padding-top: 6px;
+  }
+  .step-subtitle {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    padding-left: 60px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: all .3s;
+  }
+  .card:hover { box-shadow: var(--shadow-md); }
+
+  .card-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+  .card-label.orange { background: var(--accent-bg); color: var(--accent); }
+  .card-label.green { background: var(--green-bg); color: var(--green); }
+  .card-label.blue { background: var(--blue-bg); color: var(--blue); }
+  .card-label.red { background: var(--red-bg); color: var(--red); }
+  .card-label.yellow { background: var(--yellow-bg); color: var(--yellow); }
+
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .card p, .card li {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+  }
+  .card ul li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 14px;
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--accent);
+    opacity: .5;
+  }
+
+  /* ── EXPAND TOGGLE ── */
+  .expand-card {
+    cursor: pointer;
+    user-select: none;
+  }
+  .expand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .expand-arrow {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-alt);
+    border-radius: 50%;
+    transition: transform .3s;
+    flex-shrink: 0;
+  }
+  .expand-card.open .expand-arrow { transform: rotate(180deg); }
+  .expand-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s cubic-bezier(.22,1,.36,1), margin .3s;
+  }
+  .expand-card.open .expand-body {
+    max-height: 2000px;
+    margin-top: 16px;
+  }
+
+  /* ── GRID 2-COL ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    transition: all .25s;
+  }
+  .mini-card:hover { border-color: var(--accent); }
+  .mini-card .icon { font-size: 26px; margin-bottom: 10px; }
+  .mini-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .mini-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ── DO / DON'T ── */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  @media (max-width: 600px) { .do-dont { grid-template-columns: 1fr; } }
+  .do-box, .dont-box {
+    padding: 22px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .do-box { background: var(--green-bg); border: 1.5px solid rgba(42,157,110,.2); }
+  .dont-box { background: var(--red-bg); border: 1.5px solid rgba(217,64,82,.2); }
+  .do-box h4, .dont-box h4 { font-size: 14px; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px; }
+  .do-box h4 { color: var(--green); }
+  .dont-box h4 { color: var(--red); }
+  .do-box li, .dont-box li {
+    padding: 4px 0;
+    color: var(--ink-soft);
+  }
+  .do-box ul, .dont-box ul { list-style: none; padding: 0; }
+  .do-box li::before { content: '✓ '; font-weight: 800; color: var(--green); }
+  .dont-box li::before { content: '✗ '; font-weight: 800; color: var(--red); }
+
+  /* ── CHECKLIST ── */
+  .checklist { padding: 0; list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color .2s;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li.checked { color: var(--ink-muted); text-decoration: line-through; }
+  .check-box {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+    margin-top: 2px;
+  }
+  .checklist li.checked .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .check-icon { display: none; color: #fff; font-size: 12px; font-weight: 800; }
+  .checklist li.checked .check-icon { display: block; }
+
+  /* ── SPEC TABLE ── */
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .spec-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface-alt);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--ink-soft);
+    border-bottom: 2px solid var(--border);
+  }
+  .spec-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table code {
+    background: var(--accent-bg);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* ── FORMULA ── */
+  .formula-box {
+    background: linear-gradient(135deg, #1A1A18, #2C2B27);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    margin: 16px 0;
+  }
+  .formula-box .label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-glow);
+    margin-bottom: 16px;
+  }
+  .formula-box .formula {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    line-height: 1.5;
+    color: rgba(255,255,255,.9);
+  }
+  .formula-box .formula em {
+    font-style: normal;
+    color: var(--accent-glow);
+  }
+
+  /* ── ALERT ── */
+  .alert {
+    display: flex;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .alert.warning { background: var(--yellow-bg); border: 1.5px solid rgba(212,160,23,.2); }
+  .alert.info { background: var(--blue-bg); border: 1.5px solid rgba(59,107,222,.2); }
+  .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .alert strong { color: var(--ink); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border);
+  }
+  .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .footer a:hover { text-decoration: underline; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  /* ── PRINT ── */
+  @media print {
+    .progress-wrap { display: none; }
+    .step-section { opacity: 1 !important; transform: none !important; }
+    .expand-body { max-height: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-badge">⚡ Seus Anúncios</div>
+  <h1>Manual de <em>Criativos</em><br>para Fluxo de Caixa</h1>
+  <p>Tudo o que você precisa saber para produzir anúncios que vendem rápido. Siga cada etapa, grave ou fotografe seus criativos, e deixe o tráfego pago com a gente.</p>
+  <div class="hero-tag">📋 Campanha de Formulário + WhatsApp</div>
+</section>
+
+<!-- ═══════════ PROGRESS NAV ═══════════ -->
+<nav class="progress-wrap" id="progressWrap">
+  <div class="progress-inner" id="progressInner"></div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="main" id="mainContent">
+
+  <!-- ── ETAPA 1 ── -->
+  <section class="step-section" data-step="1">
+    <div class="step-header">
+      <div class="step-number">1</div>
+      <h2 class="step-title">Entenda o Formato da Campanha</h2>
+    </div>
+    <p class="step-subtitle">Antes de gravar qualquer coisa, entenda exatamente como o cliente vai chegar até você.</p>
+
+    <div class="formula-box">
+      <div class="label">Jornada do Cliente</div>
+      <div class="formula"><em>Criativo</em> → Formulário Interno → <em>WhatsApp</em> → Venda</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label orange">⚙ Como funciona</div>
+      <h3>O papel do criativo nessa campanha</h3>
+      <p>O cliente vê seu anúncio no feed, clica, preenche um formulário rápido (sem sair da plataforma) e depois é direcionado ao seu WhatsApp. <strong>O criativo é a porta de entrada</strong> — se ele não convence nos primeiros 3 segundos, o cliente passa reto.</p>
+      <div class="alert info" style="margin-top:18px">
+        <div class="alert-icon">💡</div>
+        <div><strong>Ponto-chave:</strong> Como o formulário é interno (dentro do Meta), o criativo precisa gerar desejo suficiente para que a pessoa preencha os dados sem hesitar. Não é uma campanha de "saiba mais" — é uma campanha de ação imediata.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ETAPA 2 ── -->
+  <section class="step-section" data-step="2">
+    <div class="step-header">
+      <div class="step-number">2</div>
+      <h2 class="step-title">Defina o Objetivo do Criativo</h2>
+    </div>
+    <p class="step-subtitle">Todo anúncio que vende rápido responde UMA pergunta na mente do cliente.</p>
+
+    <div class="card">
+      <div class="card-label green">🎯 Regra de Ouro</div>
+      <h3>Um criativo = Uma oferta = Uma ação</h3>
+      <p>Não tente falar tudo de uma vez. Cada criativo deve ter um único objetivo claro. O cliente precisa entender em segundos: <strong>"O que eu ganho?"</strong> e <strong>"O que eu faço agora?"</strong></p>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="icon">🔥</div>
+        <h4>Oferta Direta</h4>
+        <p>Promoção, desconto, condição especial com prazo definido. Ideal para gerar urgência.</p>
+      </div>
+      <div class="mini-card">
+        <div class="icon">🎁</div>
+        <h4>Isca / Benefício</h4>
+        <p>Orçamento grátis, consultoria, amostra, brinde. Abaixa a barreira de entrada.</p>
+      </div>
+      <div class="mini-card">
+        <div class="icon">🧲</div>
+        <h4>Prova Social</h4>
+        <p>Resultado de cliente, antes/depois, depoimento real. Gera confiança rápida.</p>
+      </div>
+      <div class="mini-card">
+        <div class="icon">⏰</div>
+        <h4>Escassez / Urgência</h4>
+        <p>Vagas limitadas, últimas unidades, "só até sexta". Acelera a decisão.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ETAPA 3 ── -->
+  <section class="step-section" data-step="3">
+    <div class="step-header">
+      <div class="step-number">3</div>
+      <h2 class="step-title">Estrutura do Criativo Perfeito</h2>
+    </div>
+    <p class="step-subtitle">Seja vídeo ou imagem, todo criativo de fluxo de caixa segue esta anatomia.</p>
+
+    <div class="formula-box">
+      <div class="label">Fórmula dos 4 Blocos</div>
+      <div class="formula"><em>Gancho</em> → Problema / Dor → <em>Solução / Oferta</em> → CTA</div>
+    </div>
+
+    <!-- Expand cards -->
+    <div class="card expand-card" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <div>
+          <div class="card-label orange">Bloco 1</div>
+          <h3>🪝 Gancho — Os 3 primeiros segundos</h3>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="expand-body">
+        <p>O gancho é a frase ou cena que <strong>interrompe o scroll</strong>. Sem um bom gancho, ninguém vai ver o resto.</p>
+        <ul>
+          <li><strong>Pergunte algo provocativo:</strong> "Você ainda está pagando caro em [serviço]?"</li>
+          <li><strong>Faça uma afirmação forte:</strong> "90% das pessoas não sabem que..."</li>
+          <li><strong>Mostre o resultado de cara:</strong> Comece com o antes/depois ou o produto final.</li>
+          <li><strong>Use movimento:</strong> Em vídeo, comece com ação — nunca parado olhando para a câmera.</li>
+        </ul>
+        <div class="alert warning">
+          <div class="alert-icon">⚠️</div>
+          <div><strong>Atenção:</strong> Se em vídeo, os 3 primeiros segundos decidem tudo. Fale imediatamente, sem introdução tipo "Oi gente, tudo bem?". Vá direto ao ponto.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card expand-card" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <div>
+          <div class="card-label red">Bloco 2</div>
+          <h3>😤 Problema / Dor — Gere Identificação</h3>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="expand-body">
+        <p>Mostre que você <strong>entende a dor</strong> do seu cliente. A pessoa precisa pensar: "Isso sou eu!"</p>
+        <ul>
+          <li>Descreva uma situação do dia a dia que seu público vive.</li>
+          <li>Use linguagem simples, do jeito que o cliente fala.</li>
+          <li>Se possível, mostre visualmente o problema (ex: ambiente bagunçado antes da reforma).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card expand-card" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <div>
+          <div class="card-label green">Bloco 3</div>
+          <h3>✅ Solução / Oferta — Mostre o Caminho</h3>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="expand-body">
+        <p>Agora é a hora de apresentar <strong>sua solução como a resposta</strong> para aquela dor.</p>
+        <ul>
+          <li>Mostre seu produto/serviço em ação.</li>
+          <li>Destaque o principal benefício (não a característica — o benefício).</li>
+          <li>Se tiver oferta especial, apresente aqui com clareza: preço, condição, prazo.</li>
+          <li>Use números sempre que possível: "a partir de R$XX", "em até X dias", "mais de X clientes atendidos".</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card expand-card" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <div>
+          <div class="card-label blue">Bloco 4</div>
+          <h3>👉 CTA — Chamada para Ação</h3>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="expand-body">
+        <p>Diga <strong>exatamente o que a pessoa deve fazer</strong>. Sem CTA claro, o criativo morre na praia.</p>
+        <ul>
+          <li><strong>Seja direto:</strong> "Clique no botão abaixo", "Preencha o formulário", "Fale comigo no WhatsApp".</li>
+          <li><strong>Reforce o benefício no CTA:</strong> "Clique e garanta seu orçamento grátis".</li>
+          <li><strong>Em vídeo:</strong> Aponte para baixo (onde fica o botão) e repita a instrução.</li>
+          <li><strong>Em imagem:</strong> Use uma seta visual ou destaque o botão de ação.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ETAPA 4 ── -->
+  <section class="step-section" data-step="4">
+    <div class="step-header">
+      <div class="step-number">4</div>
+      <h2 class="step-title">Formatos e Especificações Técnicas</h2>
+    </div>
+    <p class="step-subtitle">Seus criativos precisam seguir estas especificações para rodar perfeitamente nos anúncios.</p>
+
+    <div class="card">
+      <div class="card-label blue">📐 Especificações</div>
+      <h3>Formatos aceitos por tipo de criativo</h3>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Formato</th>
+            <th>Proporção</th>
+            <th>Detalhes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vídeo (Feed)</strong></td>
+            <td><code>.mp4</code></td>
+            <td><code>9:16</code> ou <code>1:1</code></td>
+            <td>15s a 60s — ideal: 30s</td>
+          </tr>
+          <tr>
+            <td><strong>Vídeo (Stories/Reels)</strong></td>
+            <td><code>.mp4</code></td>
+            <td><code>9:16</code></td>
+            <td>Até 60s — ideal: 15-30s</td>
+          </tr>
+          <tr>
+            <td><strong>Imagem Estática</strong></td>
+            <td><code>.jpg / .png</code></td>
+            <td><code>1:1</code> ou <code>9:16</code></td>
+            <td>Mín. 1080×1080px</td>
+          </tr>
+          <tr>
+            <td><strong>Carrossel</strong></td>
+            <td><code>.jpg / .png</code></td>
+            <td><code>1:1</code></td>
+            <td>3 a 5 cards — cada 1080×1080</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert warning" style="margin-top:18px">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>Regra de texto:</strong> Evite ocupar mais de 20% da imagem com texto. O Meta pode limitar a entrega de anúncios com muito texto na arte. Prefira colocar o texto na legenda e manter a imagem mais limpa.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label yellow">📱 Dica de Gravação (Vídeo)</div>
+      <h3>Configurações do celular para gravar</h3>
+      <ul>
+        <li><strong>Resolução:</strong> 1080p (Full HD) — não precisa de 4K.</li>
+        <li><strong>Orientação:</strong> Sempre <strong>vertical</strong> (retrato). Nunca grave na horizontal.</li>
+        <li><strong>Iluminação:</strong> Luz natural de frente para o rosto, nunca atrás. Uma janela já resolve.</li>
+        <li><strong>Áudio:</strong> Ambiente silencioso. Se tiver microfone de lapela, melhor ainda.</li>
+        <li><strong>Estabilidade:</strong> Use um tripé ou apoie o celular. Vídeo tremido passa amadorismo.</li>
+        <li><strong>Enquadramento:</strong> Do peito para cima ou mostrando o ambiente/produto. Nunca corte a testa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── ETAPA 5 ── -->
+  <section class="step-section" data-step="5">
+    <div class="step-header">
+      <div class="step-number">5</div>
+      <h2 class="step-title">O Que Fazer e O Que Evitar</h2>
+    </div>
+    <p class="step-subtitle">As regras de ouro que separam um criativo que vende de um que é ignorado.</p>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <h4>✅ Faça isso</h4>
+        <ul>
+          <li>Fale olhando para a câmera como se fosse um amigo</li>
+          <li>Use linguagem simples e direta</li>
+          <li>Mostre resultados reais (fotos, depoimentos, números)</li>
+          <li>Comece pelo ponto mais impactante</li>
+          <li>Inclua preço ou condição quando possível</li>
+          <li>Grave múltiplas versões (2 a 3 variações)</li>
+          <li>Tenha boa iluminação e áudio limpo</li>
+          <li>Seja autêntico — as pessoas compram de pessoas</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <h4>❌ Evite isso</h4>
+        <ul>
+          <li>Começar com "Oi gente, tudo bem?"</li>
+          <li>Vídeos longos demais (acima de 60s)</li>
+          <li>Falar de forma robótica ou lendo roteiro na cara</li>
+          <li>Usar música alta demais que abafe a voz</li>
+          <li>Imagens genéricas de banco de imagem</li>
+          <li>Textos minúsculos que ninguém lê no celular</li>
+          <li>Gravar na horizontal</li>
+          <li>Prometer o que não pode cumprir</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-label red">🚫 Regras do Meta Ads</div>
+      <h3>O que pode reprovar seu anúncio</h3>
+      <p>O Meta tem políticas rígidas. Evite estas armadilhas nos seus criativos:</p>
+      <ul>
+        <li><strong>Antes e depois exagerado</strong> — Especialmente em saúde, estética e emagrecimento.</li>
+        <li><strong>Promessas absolutas</strong> — "Garantido", "100% de certeza", "Resultado em 24h".</li>
+        <li><strong>Conteúdo sensacionalista</strong> — Imagens chocantes, clickbait extremo.</li>
+        <li><strong>Referência a dados pessoais</strong> — "Ei, você que mora em [cidade]" ou "Sabemos que você está buscando..."</li>
+        <li><strong>Uso de marca registrada</strong> sem autorização (logos de outras empresas).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── ETAPA 6 ── -->
+  <section class="step-section" data-step="6">
+    <div class="step-header">
+      <div class="step-number">6</div>
+      <h2 class="step-title">Quantidade e Variações</h2>
+    </div>
+    <p class="step-subtitle">Para testar e otimizar, precisamos de material variado. Quanto mais opções, melhor a inteligência do algoritmo trabalha.</p>
+
+    <div class="card">
+      <div class="card-label green">📦 Kit Mínimo Recomendado</div>
+      <h3>O que você deve produzir para iniciarmos</h3>
+      <ul>
+        <li><strong>3 a 5 vídeos curtos</strong> (15-30s cada), com abordagens/ganchos diferentes.</li>
+        <li><strong>3 a 5 imagens estáticas</strong> com ofertas ou provas sociais diferentes.</li>
+        <li><strong>Textos de apoio:</strong> Para cada criativo, envie uma frase curta que resuma a oferta (usaremos na legenda/copy do anúncio).</li>
+        <li><strong>Logo em alta resolução</strong> (PNG com fundo transparente, se possível).</li>
+        <li><strong>Fotos do produto/serviço/equipe/espaço</strong> — quanto mais material real, melhor.</li>
+      </ul>
+      <div class="alert info" style="margin-top:18px">
+        <div class="alert-icon">💡</div>
+        <div><strong>Por que variações?</strong> O algoritmo do Meta testa automaticamente qual criativo funciona melhor com cada público. Se você enviar só um vídeo, estamos limitando a inteligência da plataforma. Mais opções = mais dados = mais vendas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ETAPA 7 ── -->
+  <section class="step-section" data-step="7">
+    <div class="step-header">
+      <div class="step-number">7</div>
+      <h2 class="step-title">Como Enviar os Materiais</h2>
+    </div>
+    <p class="step-subtitle">Organização na entrega = agilidade no lançamento da campanha.</p>
+
+    <div class="card">
+      <div class="card-label blue">📤 Instruções de Envio</div>
+      <h3>Siga este padrão para nos enviar</h3>
+      <ul>
+        <li><strong>Formato:</strong> Envie os arquivos originais (não envie por WhatsApp — comprime demais). Use Google Drive, WeTransfer ou Dropbox.</li>
+        <li><strong>Nomeação:</strong> Nomeie os arquivos de forma clara. Ex: <code>video-oferta-desconto.mp4</code>, <code>imagem-prova-social.jpg</code></li>
+        <li><strong>Organize em pasta:</strong> Separe vídeos e imagens em pastas diferentes.</li>
+        <li><strong>Junto com cada criativo, envie:</strong> uma frase curta descrevendo a oferta/mensagem daquele material.</li>
+      </ul>
+      <div class="alert warning" style="margin-top:18px">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>Importante:</strong> Vídeos enviados diretamente pelo WhatsApp perdem até 80% da qualidade. Sempre envie pelo Google Drive, WeTransfer ou serviço similar com link de download.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ETAPA 8 (CHECKLIST) ── -->
+  <section class="step-section" data-step="8">
+    <div class="step-header">
+      <div class="step-number">8</div>
+      <h2 class="step-title">Checklist Final</h2>
+    </div>
+    <p class="step-subtitle">Antes de enviar, confirme que tudo está pronto. Clique para marcar cada item.</p>
+
+    <div class="card">
+      <ul class="checklist" id="checklist">
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Entendi o formato da campanha (Formulário + WhatsApp)</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Cada criativo tem uma única oferta/objetivo claro</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Os criativos seguem a estrutura: Gancho → Dor → Solução → CTA</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Vídeos estão na vertical (9:16) e em boa qualidade (1080p)</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Imagens têm no mínimo 1080×1080px e pouco texto sobre a arte</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Tenho pelo menos 3 variações de criativo prontas</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Enviei meu logo em alta resolução (PNG transparente)</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Enviei fotos reais do produto/serviço/equipe/espaço</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Cada criativo tem uma frase descritiva da oferta junto</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Os arquivos foram enviados por Google Drive / WeTransfer (não WhatsApp)</li>
+        <li onclick="toggleCheck(this)"><span class="check-box"><span class="check-icon">✓</span></span>Não infringi nenhuma política do Meta (sem promessas absurdas, sem antes/depois exagerado)</li>
+      </ul>
+      <div id="checklistStatus" style="margin-top:20px;padding:16px;border-radius:8px;text-align:center;font-weight:700;font-size:15px;display:none;"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  Produzido por <a href="https://seusanuncios.com" target="_blank">Seus Anúncios</a> — Tráfego Pago que gera resultado.<br>
+  <span style="font-size:12px;color:var(--ink-muted);margin-top:6px;display:inline-block;">Dúvidas? Fale diretamente com seu gestor de tráfego.</span>
+</footer>
+
+<script>
+// ── Step titles for nav
+const stepTitles = [
+  "Formato", "Objetivo", "Estrutura", "Specs Técnicas",
+  "Fazer / Evitar", "Quantidade", "Envio", "Checklist"
+];
+
+// ── Build progress nav
+const progressInner = document.getElementById('progressInner');
+stepTitles.forEach((title, i) => {
+  const btn = document.createElement('div');
+  btn.className = 'prog-step';
+  btn.dataset.target = i + 1;
+  btn.innerHTML = `<span class="prog-num">${i + 1}</span> ${title}`;
+  btn.addEventListener('click', () => {
+    const section = document.querySelector(`.step-section[data-step="${i + 1}"]`);
+    if (section) {
+      const y = section.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+  progressInner.appendChild(btn);
+});
+
+// ── Scroll observer for sections
+const sections = document.querySelectorAll('.step-section');
+const progSteps = document.querySelectorAll('.prog-step');
+const progressWrap = document.getElementById('progressWrap');
+
+const visibilityObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+sections.forEach(s => visibilityObs.observe(s));
+
+const activeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const step = parseInt(e.target.dataset.step);
+      progSteps.forEach((ps, i) => {
+        ps.classList.remove('active');
+        if (i + 1 < step) ps.classList.add('done');
+        else ps.classList.remove('done');
+        if (i + 1 === step) ps.classList.add('active');
+      });
+      // Scroll nav to active
+      const activeBtn = progSteps[step - 1];
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' });
+sections.forEach(s => activeObs.observe(s));
+
+// Sticky shadow
+window.addEventListener('scroll', () => {
+  progressWrap.classList.toggle('scrolled', window.scrollY > 100);
+});
+
+// ── Expand/collapse
+function toggleExpand(el) {
+  el.classList.toggle('open');
+}
+
+// ── Checklist
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+  updateChecklistStatus();
+}
+
+function updateChecklistStatus() {
+  const items = document.querySelectorAll('#checklist li');
+  const checked = document.querySelectorAll('#checklist li.checked');
+  const status = document.getElementById('checklistStatus');
+  
+  if (checked.length === items.length) {
+    status.style.display = 'block';
+    status.style.background = 'var(--green-bg)';
+    status.style.color = 'var(--green)';
+    status.textContent = '🎉 Tudo pronto! Você pode enviar seus materiais para iniciarmos a campanha.';
+  } else if (checked.length > 0) {
+    status.style.display = 'block';
+    status.style.background = 'var(--yellow-bg)';
+    status.style.color = 'var(--yellow)';
+    status.textContent = `${checked.length} de ${items.length} itens concluídos — continue revisando!`;
+  } else {
+    status.style.display = 'none';
+  }
+}
+
+// ── Initially show first section
+setTimeout(() => {
+  sections[0]?.classList.add('visible');
+  progSteps[0]?.classList.add('active');
+}, 100);
+</script>
+</body>
+</html>
